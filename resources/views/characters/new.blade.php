@@ -41,15 +41,9 @@
                 </div>
 
 {{--make THIS ONE dynamic based on which playbook is loaded. present the right number of blanks. and ideally placed correctly in the powerphrase--}}
-                <div class="powerPhrase">
+                <div class="powerPhrase" id="phraseContainer">
                     <h4>Power:</h4>
                     <p id="phraseRaw">{{$phrase}}</p>
-                    <Label for="blank1">first part of the phrase</Label>
-                    <input type="text" id="blank1" name="blank1">
-                    <Label for="blank2">second part of the phrase</Label>
-                    <input type="text" id="blank2" name="blank2">
-                    <Label for="blank3">third part of the phrase</Label>
-                    <input type="text" id="blank3" name="blank3">
                 </div>
 {{--divider comment--}}
                 <div class="range">
