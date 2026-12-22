@@ -3,6 +3,17 @@ console.log("Form Formatting loaded.")
 window.onload = function() {
     console.log("Form function has been triggered.");
 
+    phraseFormatter();
+    featsFormatter();
+
+    let resDisContainer = document.getElementById("resDisContainer");
+    resDisContainer.addEventListener("change", resDisExcluder)
+
+    let statsContainer = document.getElementById("statsContainer");
+    statsContainer.addEventListener("change", statsExcluder)
+}
+
+function phraseFormatter(){
     let phrase = document.getElementById('phraseRaw').textContent;
     let phraseContainer = document.getElementById('phraseContainer');
 
@@ -32,4 +43,64 @@ window.onload = function() {
     phraseContainer.appendChild(end);
 }
 
+function featsFormatter() {
+    let featsString = document.getElementById('featsRaw').textContent;
+    let featsContainer = document.getElementById('featsContainer');
 
+    let feats = featsString.split("--")
+
+    featsContainer.removeChild(document.getElementById('featsRaw'));
+
+    for (const feat of feats) {
+        let label = document.createElement("label");
+        label.setAttribute("for", feat);
+        label.innerText = feat;
+
+        let input = document.createElement("input");
+        input.setAttribute("type", "text");
+        input.setAttribute("id", feat);
+        input.setAttribute("name", feat);
+
+        featsContainer.appendChild(label);
+        featsContainer.appendChild(input);
+    }
+}
+
+function resDisExcluder(){
+    let resonant = document.getElementById("resonant");
+    let dissonant = document.getElementById("dissonant");
+
+    for (const option of dissonant.options) {option.disabled = false};
+    for (const option of resonant.options) {option.disabled = false};
+
+    dissonant.options[resonant.selectedIndex].disabled = true;
+    resonant.options[dissonant.selectedIndex].disabled = true;
+}
+
+function statsExcluder(e) {
+    let changedStat = e.target;
+
+    let pow = document.getElementById("pow");
+    let ele = document.getElementById("ele");
+    let gen = document.getElementById("gen");
+    let glam = document.getElementById("glam");
+    let biz = document.getElementById("biz");
+    let stats = [pow, ele, gen, glam, biz];
+    // console.log(stats)
+
+
+    for (const stat of stats) {
+        let i = 0;
+
+        for (const option of stat.options) {
+            if (i <= 4 && option.index !== stats[i].selectedIndex && stats[i] !== stat){
+                option.disabled = false
+            }
+            i++
+        };
+        if (stat !== changedStat) {
+            stat.options[changedStat.selectedIndex].disabled = true;
+        }
+        stat.options[0].disabled = false;
+    }
+}

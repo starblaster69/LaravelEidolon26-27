@@ -39,87 +39,90 @@
                     <Label for="eidolonName">Eidolon Name:</Label>
                     <input type="text" id="eidolonName" name="eidolonName">
                 </div>
-
-{{--make THIS ONE dynamic based on which playbook is loaded. present the right number of blanks. and ideally placed correctly in the powerphrase--}}
+{{--Dynamically filled on load to have proper formatting for each playbook--}}
                 <div class="powerPhrase" id="phraseContainer">
                     <h4>Power:</h4>
                     <p id="phraseRaw">{{$phrase}}</p>
                 </div>
-{{--divider comment--}}
                 <div class="range">
                     <h4>Range: {{$range}}</h4>
                 </div>
-
                 <div class="creationQuestion">
                     <label for="creationQuestion">At Creation:</label>
                     <p>{{$atCreation}}</p>
                     <input type="text" id="creationQuestion" name="creationQuestion">
                 </div>
-
-{{--this is gonna take some similar work to split apart and then patch back together as PowerPhrase--}}
-                <div class="classFeats">
-                    <label for="classFeats">{{$classFeats}}</label>
-                    <input type="text" id="classFeats" name="classFeats">
+{{--Dynamically filled on load to have proper formatting for each playbook--}}
+                <div class="classFeats" id="featsContainer">
+                    <p id="featsRaw">{{$classFeats}}</p>
                 </div>
-{{--divider comment--}}
-
                 <div class="level">
                     <label for="level">Level:</label>
                     <input type="number" id="level" name="level" min="1" maxlength="2" value="1">
                 </div>
 
 {{--put an event listener on this that disables options from other dropdowns if selected already in another--}}
-                <div class="stats">
+                <div class="stats" id="statsContainer">
                     <div class="statsPow">
                         <label for="pow">POW:</label>
                         <select name="pow" id="pow">
+                            <option value="{{$pow}}">Default: {{$pow}}</option>
                             <option value="3">3</option>
                             <option value="2">2</option>
                             <option value="2">2</option>
+                            <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
                     </div>
                     <div class="statsEle">
                         <label for="ele">ELE:</label>
                         <select name="ele" id="ele">
+                            <option value="{{$ele}}">Default: {{$ele}}</option>
                             <option value="3">3</option>
                             <option value="2">2</option>
                             <option value="2">2</option>
+                            <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
                     </div>
                     <div class="statsGen">
                         <label for="gen">GEN:</label>
                         <select name="gen" id="gen">
+                            <option value="{{$gen}}">Default: {{$gen}}</option>
                             <option value="3">3</option>
                             <option value="2">2</option>
                             <option value="2">2</option>
+                            <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
                     </div>
                     <div class="statsGlam">
                         <label for="glam">GLAM:</label>
                         <select name="glam" id="glam">
+                            <option value="{{$glam}}">Default: {{$glam}}</option>
                             <option value="3">3</option>
                             <option value="2">2</option>
                             <option value="2">2</option>
+                            <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
                     </div>
                     <div class="statsBiz">
                         <label for="biz">BIZ:</label>
                         <select name="biz" id="biz">
+                            <option value="{{$biz}}">Default: {{$biz}}</option>
                             <option value="3">3</option>
                             <option value="2">2</option>
                             <option value="2">2</option>
+                            <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
                     </div>
                 </div>
 {{--divider comment--}}
 
-{{--same as above: exclude tarot option picked in one in the other--}}
-                <div class="resDis">
+{{--Has code to disable a chosen option in the other dropdown: these are not allowed to be the same--}}
+                <div class="resDis" id="resDisContainer">
                     <div class="resonant">
                         <label for="resonant">Resonant Card:
                             <p>{{$resonant}}</p>
@@ -159,8 +162,6 @@
                         </select>
                     </div>
                 </div>
-{{--divider comment--}}
-
                 <div class="starterMoves">
                     @foreach($startMoves as $move)
                         <div class="startMoveContainer">
