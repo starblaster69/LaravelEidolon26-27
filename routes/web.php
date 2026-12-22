@@ -12,7 +12,6 @@ Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/playbooks', [PlaybookController::class, 'index']);
 Route::get('/playbooks/{name}', [PlaybookController::class, 'show']);
-//Route::post('/obtain/{name}', [PlaybookController::class, 'obtain']);
 
 Route::get('/moves', [MoveController::class, 'index']);
 Route::get('/moves/{playbook}', [MoveController::class, 'shortList']);
@@ -26,9 +25,9 @@ Route::get('/characters', [CharacterController::class, 'shortList']);
 Route::get('/characters/new', function () {
     return view('characters.pickNew');});
 Route::get('/characters/new/{playbook}', [CharacterController::class, 'create']);
-
 // store new character
 Route::post('/characters/new', [CharacterController::class, 'store']);
+
 // show specific character (your own)
 Route::get('/characters/{id}', [CharacterController::class, 'show']);
 // edit character form. link from show (own) page and pass its info call-less?

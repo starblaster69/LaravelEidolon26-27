@@ -18,7 +18,7 @@
     </nav>
     <article>
         <section class="characterForm">
-            <form method="POST" action="/characters/new">
+            <form id="creatorForm">
                 <div class="availability">
                     <label for="availability">Availability:</label>
                     <select name="availability" id="availability">
@@ -29,7 +29,7 @@
                 </div>
                 <div class="playbookTitle">
                     <h3>{{$name}}</h3>
-                    <input type="hidden" id="playbook" name="playbook" value="{{$name}}}}">
+                    <input type="hidden" id="playbook" name="playbook" value="{{$name}}">
                 </div>
                 <div class="characterName">
                     <Label for="characterName">Character Name:</Label>
@@ -60,8 +60,7 @@
                     <label for="level">Level:</label>
                     <input type="number" id="level" name="level" min="1" maxlength="2" value="1">
                 </div>
-
-{{--put an event listener on this that disables options from other dropdowns if selected already in another--}}
+{{--has code to mutually exclude non-default options: each may only be selected once--}}
                 <div class="stats" id="statsContainer">
                     <div class="statsPow">
                         <label for="pow">POW:</label>
@@ -119,8 +118,6 @@
                         </select>
                     </div>
                 </div>
-{{--divider comment--}}
-
 {{--Has code to disable a chosen option in the other dropdown: these are not allowed to be the same--}}
                 <div class="resDis" id="resDisContainer">
                     <div class="resonant">
@@ -183,6 +180,9 @@
                             </label>
                         </div>
                     @endforeach
+                </div>
+                <div class="submitContainer">
+                    <button class="playbookSelect navButton" type="submit" form="creatorForm" formmethod="post" formaction="/characters/new" >Save Character.</button>
                 </div>
             </form>
             <aside class="playbookInfo">
