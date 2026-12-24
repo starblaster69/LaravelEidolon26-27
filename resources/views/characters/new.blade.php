@@ -19,6 +19,7 @@
     <article>
         <section class="characterForm">
             <form id="creatorForm">
+                @csrf
                 <div class="availability">
                     <label for="availability">Availability:</label>
                     <select name="availability" id="availability">

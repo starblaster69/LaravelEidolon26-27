@@ -101,32 +101,33 @@ class CharacterController extends Controller
             $featString = substr($featString, 2);
         }
 
-        $character = new Character;
-
-                $character->user_id = 777;
-                $character->availability = $request["availability"];
-                $character->playbook = $request["playbook"];
-                $character->characterName = $request["characterName"];
-                $character->eidolonName = $request["eidolonName"];
-                $character->blanks = $blankString;
-                $character->creationQuestion = $request["creationQuestion"];
-                $character->classFeats = $featString;
-                $character->level = $request["level"];
-                $character->pow = $request["pow"];
-                $character->ele = $request["ele"];
-                $character->gen = $request["gen"];
-                $character->glam = $request["glam"];
-                $character->biz = $request["biz"];
-                $character->resonantCard = $request["resonant"];
-                $character->dissonantCard = $request["dissonant"];
-                $character->chosenAdvanced = $request["chosenAdvanced"];
-                $character->characterBio = $request["characterBio"];
+//        $character = new Character;
+//
+//                $character->user_id = 777;
+//                $character->availability = $request["availability"];
+//                $character->playbook = $request["playbook"];
+//                $character->characterName = $request["characterName"];
+//                $character->eidolonName = $request["eidolonName"];
+//                $character->blanks = $blankString;
+//                $character->creationQuestion = $request["creationQuestion"];
+//                $character->classFeats = $featString;
+//                $character->level = $request["level"];
+//                $character->pow = $request["pow"];
+//                $character->ele = $request["ele"];
+//                $character->gen = $request["gen"];
+//                $character->glam = $request["glam"];
+//                $character->biz = $request["biz"];
+//                $character->resonantCard = $request["resonant"];
+//                $character->dissonantCard = $request["dissonant"];
+//                $character->chosenAdvanced = $request["chosenAdvanced"];
+//                $character->characterBio = $request["characterBio"];
 
 
 
         try {
+            $results = Character::create([
 //            $results = $character->save();
-            $results = Character::insert([
+//            $results = Character::insert([
                 'user_id' => 777,
                 'availability' => $request["availability"],
                 'playbook' => $request["playbook"],
@@ -150,8 +151,7 @@ class CharacterController extends Controller
 //                'updated_at' => Character::freshTimestamp()
             ]);
         } catch (QueryException $ex) {
-//            dd($ex->getMessage());
-            return $ex->getMessage();
+            dd($ex->getMessage());
         }
         return $results;
     }
