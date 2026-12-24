@@ -52,18 +52,20 @@ function featsFormatter() {
     if (featsString) {
         let feats = featsString.split("--")
 
+        let i = 1;
         for (const feat of feats) {
             let label = document.createElement("label");
-            label.setAttribute("for", feat);
+            label.setAttribute("for", `feat${i}`);
             label.innerText = feat;
 
             let input = document.createElement("input");
             input.setAttribute("type", "text");
-            input.setAttribute("id", feat);
-            input.setAttribute("name", feat);
+            input.setAttribute("id", `feat${i}`);
+            input.setAttribute("name", `feat${i}`);
 
             featsContainer.appendChild(label);
             featsContainer.appendChild(input);
+            i++;
         }
     } else {console.log("No feet here!")}
 }

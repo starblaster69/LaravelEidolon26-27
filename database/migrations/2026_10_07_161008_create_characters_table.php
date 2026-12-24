@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('characters', function (Blueprint $table) {
             $table->id();
-            $table->id('ownerId');
+            $table->foreignId('user_id')/*->constrained()*/;
             $table->string('availability'); //setting for if the character is searchable. "public" "private" or "hidden". hidden == private, except it is accessible by others with a share link.
 
             $table->string('playbook'); //omit the "the". so just "Vanguard" or "Virtuoso"
             $table->string('characterName');
             $table->string('eidolonName');
-            $table->string('blanks'); // what goes inside the blanks in the ability phrase, multi-blanks seperated with a --
+            $table->string('blanks')->nullable(); // what goes inside the blanks in the ability phrase, multi-blanks seperated with a --. nullable in case of wildcard or veteran.
 
             $table->string('creationQuestion');
-            $table->string('classFeats')->nullable(); //stringified array, pipe seperated (--) and labelled "[featurename]:[user input]". Veteran's old playbook goes here
+            $table->string('classFeats')->nullable(); //stringified array, pipe seperated (--). Veteran's old playbook goes here
             $table->integer('level');
 
             $table->integer('pow');
@@ -35,11 +35,9 @@ return new class extends Migration
             $table->string('dissonantCard');
 
             $table->string('chosenAdvanced'); //an array stringified, containing move names.
-            $table->string('chosenMaster'); //ditto
+            $table->string('chosenMaster')->nullable(); //ditto
 
-            $table->string('ties'); //MAKE A SEPARATE TABLE LATER
-
-            $table->text('characterBio');
+            $table->text('characterBio')->nullable();
 
             $table->timestamps();
         });

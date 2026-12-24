@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Move;
 use App\Models\Playbook;
+use App\Models\Character;
 use App\Http\Controllers\PlaybookController;
 use App\Services\PlaybookDataRetrievalService;
 use Illuminate\Http\Request;
+use Illuminate\Database\QueryException;
 
 class CharacterController extends Controller
 {
@@ -50,7 +52,108 @@ class CharacterController extends Controller
      */
     public function store(Request $request)
     {
-        return $request;
+        $blanks = [];
+        $blankString = "";
+
+        switch (true) {
+            case isset($request["blank3"]):
+                array_push($blanks, $request["blank1"], $request["blank2"], $request["blank3"]);
+                break;
+            case isset($request["blank2"]):
+                array_push($blanks, $request["blank1"], $request["blank2"]);
+                break;
+            case isset($request["blank1"]):
+                $blankString = $request["blank1"];
+                break;
+            default:
+                $blankString = null;
+        }
+        if (isset($blankString) && $blankString != $request["blank1"]) {
+            foreach ($blanks as $blank) {
+                $blankString = $blankString . "--" . $blank;
+            }
+            $blankString = substr($blankString, 2);
+        }
+
+        $feats = [];
+        $featString = "";
+
+        switch (true) {
+            case isset($request["feat4"]):
+                array_push($feats, $request["feat1"], $request["feat2"], $request["feat3"], $request["feat4"]);
+                break;
+            case isset($request["feat3"]):
+                array_push($feats, $request["feat1"], $request["feat2"], $request["feat3"]);
+                break;
+            case isset($request["feat2"]):
+                array_push($feats, $request["feat1"], $request["feat2"]);
+                break;
+            case isset($request["feat1"]):
+                $featString = $request["feat1"];
+                break;
+            default:
+                $featString = null;
+        }
+        if (isset($featString) && $featString != $request["feat1"]) {
+            foreach ($feats as $feat) {
+                $featString = $featString . "--" . $feat;
+            }
+            $featString = substr($featString, 2);
+        }
+
+        $character = new Character;
+
+                $character->user_id = 777;
+                $character->availability = $request["availability"];
+                $character->playbook = $request["playbook"];
+                $character->characterName = $request["characterName"];
+                $character->eidolonName = $request["eidolonName"];
+                $character->blanks = $blankString;
+                $character->creationQuestion = $request["creationQuestion"];
+                $character->classFeats = $featString;
+                $character->level = $request["level"];
+                $character->pow = $request["pow"];
+                $character->ele = $request["ele"];
+                $character->gen = $request["gen"];
+                $character->glam = $request["glam"];
+                $character->biz = $request["biz"];
+                $character->resonantCard = $request["resonant"];
+                $character->dissonantCard = $request["dissonant"];
+                $character->chosenAdvanced = $request["chosenAdvanced"];
+                $character->characterBio = $request["characterBio"];
+
+
+
+        try {
+//            $results = $character->save();
+            $results = Character::insert([
+                'user_id' => 777,
+                'availability' => $request["availability"],
+                'playbook' => $request["playbook"],
+                'characterName' => $request["characterName"],
+                'eidolonName' => $request["eidolonName"],
+                'blanks' => $blankString,
+                'creationQuestion' => $request["creationQuestion"],
+                'classFeats' => $featString,
+                'level' => $request["level"],
+                'pow' => $request["pow"],
+                'ele' => $request["ele"],
+                'gen' => $request["gen"],
+                'glam' => $request["glam"],
+                'biz' => $request["biz"],
+                'resonantCard' => $request["resonant"],
+                'dissonantCard' => $request["dissonant"],
+                'chosenAdvanced' => $request["chosenAdvanced"],
+                'characterBio' => $request["characterBio"],
+
+//                'created_at' => Character::freshTimestamp(),
+//                'updated_at' => Character::freshTimestamp()
+            ]);
+        } catch (QueryException $ex) {
+//            dd($ex->getMessage());
+            return $ex->getMessage();
+        }
+        return $results;
     }
 
     /**

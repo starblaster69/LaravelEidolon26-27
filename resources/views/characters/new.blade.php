@@ -181,6 +181,10 @@
                         </div>
                     @endforeach
                 </div>
+                <div class="characterBio">
+                    <label for="characterBio">Character Bio:</label>
+                    <textarea id="characterBio" name="characterBio" form="creatorForm" placeholder="Write anything you want about your character!">World's most kickass awesomest Eidolon user ever!!!</textarea>
+                </div>
                 <div class="submitContainer">
                     <button class="playbookSelect navButton" type="submit" form="creatorForm" formmethod="post" formaction="/characters/new" >Save Character.</button>
                 </div>
