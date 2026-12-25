@@ -15,9 +15,25 @@ class CharacterController extends Controller
     /**
      * Display a --FILTERED-- listing of the user's --OWN-- characters.
      */
-    public function shortList()
+    public function shortList(string $id)
     {
-        //
+        $characters = [];
+        foreach (Character::where('user_id', $id)->get() as $character) {
+            $phraseRaw = Playbook::where('name', $character["playbook"])->value('phrase');
+            $array = [
+                $character["id"],
+                $character["playbook"],
+                $character["characterName"],
+                $character["eidolonName"],
+                $character["blanks"],
+                $phraseRaw,
+                $character["level"],
+                $character["resonantCard"],
+                $character["dissonantCard"]
+            ];
+            $characters[] = $array;
+        }
+        return view('characters.shortlist', ['characters' => $characters]);
     }
 
     /**
@@ -54,7 +70,12 @@ class CharacterController extends Controller
     {
         $blanks = [];
         $blankString = "";
+        $feats = [];
+        $featString = "";
 
+        /**
+         * Reformats the powerphrase blanks into a single string for simpler storage. OR nulling it if there are none.
+         */
         switch (true) {
             case isset($request["blank3"]):
                 array_push($blanks, $request["blank1"], $request["blank2"], $request["blank3"]);
@@ -75,9 +96,9 @@ class CharacterController extends Controller
             $blankString = substr($blankString, 2);
         }
 
-        $feats = [];
-        $featString = "";
-
+        /**
+         * Reformats the varying feat responses into a single string for simpler storage. OR nulling it if there are none.
+         */
         switch (true) {
             case isset($request["feat4"]):
                 array_push($feats, $request["feat1"], $request["feat2"], $request["feat3"], $request["feat4"]);
@@ -101,33 +122,8 @@ class CharacterController extends Controller
             $featString = substr($featString, 2);
         }
 
-//        $character = new Character;
-//
-//                $character->user_id = 777;
-//                $character->availability = $request["availability"];
-//                $character->playbook = $request["playbook"];
-//                $character->characterName = $request["characterName"];
-//                $character->eidolonName = $request["eidolonName"];
-//                $character->blanks = $blankString;
-//                $character->creationQuestion = $request["creationQuestion"];
-//                $character->classFeats = $featString;
-//                $character->level = $request["level"];
-//                $character->pow = $request["pow"];
-//                $character->ele = $request["ele"];
-//                $character->gen = $request["gen"];
-//                $character->glam = $request["glam"];
-//                $character->biz = $request["biz"];
-//                $character->resonantCard = $request["resonant"];
-//                $character->dissonantCard = $request["dissonant"];
-//                $character->chosenAdvanced = $request["chosenAdvanced"];
-//                $character->characterBio = $request["characterBio"];
-
-
-
         try {
             $results = Character::create([
-//            $results = $character->save();
-//            $results = Character::insert([
                 'user_id' => 777,
                 'availability' => $request["availability"],
                 'playbook' => $request["playbook"],
@@ -145,15 +141,29 @@ class CharacterController extends Controller
                 'resonantCard' => $request["resonant"],
                 'dissonantCard' => $request["dissonant"],
                 'chosenAdvanced' => $request["chosenAdvanced"],
-                'characterBio' => $request["characterBio"],
-
-//                'created_at' => Character::freshTimestamp(),
-//                'updated_at' => Character::freshTimestamp()
+                'characterBio' => $request["characterBio"]
             ]);
         } catch (QueryException $ex) {
             dd($ex->getMessage());
         }
-        return $results;
+        return redirect('/playbooks');
+    }
+
+    /**
+     * Gets the requested character for both Show and Edit functions.
+     */
+    protected function getCharacter(string $id) {
+        $character = Character::find($id);
+
+        $character["blanks"] = explode("--", $character["blanks"]);
+        $character["classFeats"] = explode("--", $character["classFeats"]);
+
+        $character["chosenAdvanced"] = explode("--", $character["chosenAdvanced"]);
+        $character["chosenMaster"] = explode("--", $character["chosenMaster"]);
+
+        $playbook = $this->playbookDataRetrievalService->obtain($character["playbook"]);
+
+        return ['character' => $character, 'playbook' => $playbook];
     }
 
     /**
@@ -161,7 +171,9 @@ class CharacterController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $results = $this->getCharacter($id);
+
+        return view('characters.singular', $results);
     }
 
     /**
@@ -169,7 +181,9 @@ class CharacterController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $results = $this->getCharacter($id);
+
+        return view('characters.edit', $results);
     }
 
     /**
@@ -177,7 +191,86 @@ class CharacterController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $blanks = [];
+        $blankString = "";
+        $feats = [];
+        $featString = "";
+
+        /**
+         * Reformats the powerphrase blanks into a single string for simpler storage. OR nulling it if there are none.
+         */
+        switch (true) {
+            case isset($request["blank3"]):
+                array_push($blanks, $request["blank1"], $request["blank2"], $request["blank3"]);
+                break;
+            case isset($request["blank2"]):
+                array_push($blanks, $request["blank1"], $request["blank2"]);
+                break;
+            case isset($request["blank1"]):
+                $blankString = $request["blank1"];
+                break;
+            default:
+                $blankString = null;
+        }
+        if (isset($blankString) && $blankString != $request["blank1"]) {
+            foreach ($blanks as $blank) {
+                $blankString = $blankString . "--" . $blank;
+            }
+            $blankString = substr($blankString, 2);
+        }
+
+        /**
+         * Reformats the varying feat responses into a single string for simpler storage. OR nulling it if there are none.
+         */
+        switch (true) {
+            case isset($request["feat4"]):
+                array_push($feats, $request["feat1"], $request["feat2"], $request["feat3"], $request["feat4"]);
+                break;
+            case isset($request["feat3"]):
+                array_push($feats, $request["feat1"], $request["feat2"], $request["feat3"]);
+                break;
+            case isset($request["feat2"]):
+                array_push($feats, $request["feat1"], $request["feat2"]);
+                break;
+            case isset($request["feat1"]):
+                $featString = $request["feat1"];
+                break;
+            default:
+                $featString = null;
+        }
+        if (isset($featString) && $featString != $request["feat1"]) {
+            foreach ($feats as $feat) {
+                $featString = $featString . "--" . $feat;
+            }
+            $featString = substr($featString, 2);
+        }
+
+        $character = Character::find($id);
+
+        try {
+            $character->updateOrFail([
+                'availability' => $request["availability"],
+                'playbook' => $request["playbook"],
+                'characterName' => $request["characterName"],
+                'eidolonName' => $request["eidolonName"],
+                'blanks' => $blankString,
+                'creationQuestion' => $request["creationQuestion"],
+                'classFeats' => $featString,
+                'level' => $request["level"],
+                'pow' => $request["pow"],
+                'ele' => $request["ele"],
+                'gen' => $request["gen"],
+                'glam' => $request["glam"],
+                'biz' => $request["biz"],
+                'resonantCard' => $request["resonant"],
+                'dissonantCard' => $request["dissonant"],
+                'chosenAdvanced' => $request["chosenAdvanced"],
+                'characterBio' => $request["characterBio"]
+            ]);
+        } catch (\Throwable $e) {
+            dd($e->getMessage());
+        }
+        return redirect('/playbooks');
     }
 
     /**
@@ -185,6 +278,13 @@ class CharacterController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $character = Character::find($id);
+
+        try {
+            $character->deleteOrFail();
+        } catch (\Throwable $e) {
+            dd($e->getMessage());
+        }
+        return redirect('/playbooks');
     }
 }

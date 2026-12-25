@@ -19,7 +19,7 @@ Route::get('/moves/{playbook}/{id}', [MoveController::class, 'show']);
 
 
 // show shortlist (own characters)
-Route::get('/characters', [CharacterController::class, 'shortList']);
+Route::get('/characters/own/{id}', [CharacterController::class, 'shortList']);
 
 // create character form
 Route::get('/characters/new', function () {
@@ -30,10 +30,11 @@ Route::post('/characters/new', [CharacterController::class, 'store']);
 
 // show specific character (your own)
 Route::get('/characters/{id}', [CharacterController::class, 'show']);
+
 // edit character form. link from show (own) page and pass its info call-less?
 Route::get('/characters/{id}/edit', [CharacterController::class, 'edit']);
 // update edited character
-Route::post('/characters/{id}/edit', [CharacterController::class, 'update']);
+Route::post('/characters/update', [CharacterController::class, 'update']);
 // delete character
 Route::delete('/characters/{id}', [CharacterController::class, 'destroy']);
 // show shortlist (search and filter)

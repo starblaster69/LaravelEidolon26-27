@@ -34,7 +34,7 @@ return new class extends Migration
             $table->string('resonantCard'); //use the card titles As Written and capitalised.
             $table->string('dissonantCard');
 
-            $table->string('chosenAdvanced'); //an array stringified, containing move names.
+            $table->string('chosenAdvanced'); //stringified array, contains move names, pipe seperated (--).
             $table->string('chosenMaster')->nullable(); //ditto
 
             $table->text('characterBio')->nullable();

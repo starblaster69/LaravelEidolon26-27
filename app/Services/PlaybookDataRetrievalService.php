@@ -22,7 +22,7 @@ class PlaybookDataRetrievalService
 
             /**Requests the further move information associated with the playbook**/
             foreach ($moveNames as $moveName) {
-                foreach (Move::where('name', $moveName)->get() as $move) {
+                foreach (Move::where("name", $moveName)->get() as $move) {
                     $array = [
                         $move->id,
                         $move->name,
