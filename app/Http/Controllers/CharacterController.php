@@ -173,7 +173,7 @@ class CharacterController extends Controller
     {
         $results = $this->getCharacter($id);
 
-        return view('characters.singular', $results);
+        return view('characters.show', $results);
     }
 
     /**

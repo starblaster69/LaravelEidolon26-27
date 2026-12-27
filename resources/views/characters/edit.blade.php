@@ -2,194 +2,123 @@
     <h1>Character EDIT form</h1>
 
     <article>
-        <section class="characterForm">
-            <form id="creatorForm">
-                @csrf
-                <div class="availability">
-                    <label for="availability">Availability:</label>
-                    <select name="availability" id="availability">
-                        <option value="public">Public</option>
-                        <option value="hidden">Hidden</option>
-                        <option value="private">Private</option>
-                    </select>
-                </div>
-                <div class="playbookTitle">
-                    <h3>{{$character["playbook"]}}</h3>
-                    <input type="hidden" id="playbook" name="playbook" value="{{$character["playbook"]}}">
-                </div>
-                <div class="characterName">
-                    <Label for="characterName">Character Name:</Label>
-                    <input type="text" id="characterName" name="characterName" value="{{$character["characterName"]}}">
-                </div>
-                <div class="eidolonName">
-                    <Label for="eidolonName">Eidolon Name:</Label>
-                    <input type="text" id="eidolonName" name="eidolonName" value="{{$character["eidolonName"]}}">
-                </div>
-                {{--Dynamically filled on load to have proper formatting for each playbook--}}
-                <div class="powerPhrase" id="phraseContainer">
-                    <h4>Power:</h4>
-                    <p id="phraseRaw">{{$phrase}}</p>
-                </div>
-                <div class="range">
-                    <h4>Range: {{$range}}</h4>
-                </div>
-                <div class="creationQuestion">
-                    <label for="creationQuestion">At Creation:</label>
-                    <p>{{$atCreation}}</p>
-                    <input type="text" id="creationQuestion" name="creationQuestion">
-                </div>
-                {{--Dynamically filled on load to have proper formatting for each playbook--}}
-                <div class="classFeats" id="featsContainer">
-                    <p id="featsRaw">{{$classFeats}}</p>
-                </div>
-                <div class="level">
-                    <label for="level">Level:</label>
-                    <input type="number" id="level" name="level" min="1" maxlength="2" value="1">
-                </div>
-                {{--has code to mutually exclude non-default options: each may only be selected once--}}
-                <div class="stats" id="statsContainer">
-                    <div class="statsPow">
-                        <label for="pow">POW:</label>
-                        <select name="pow" id="pow">
-                            <option value="{{$pow}}">Default: {{$pow}}</option>
-                            <option value="3">3</option>
-                            <option value="2">2</option>
-                            <option value="2">2</option>
-                            <option value="1">1</option>
-                            <option value="1">1</option>
-                        </select>
-                    </div>
-                    <div class="statsEle">
-                        <label for="ele">ELE:</label>
-                        <select name="ele" id="ele">
-                            <option value="{{$ele}}">Default: {{$ele}}</option>
-                            <option value="3">3</option>
-                            <option value="2">2</option>
-                            <option value="2">2</option>
-                            <option value="1">1</option>
-                            <option value="1">1</option>
-                        </select>
-                    </div>
-                    <div class="statsGen">
-                        <label for="gen">GEN:</label>
-                        <select name="gen" id="gen">
-                            <option value="{{$gen}}">Default: {{$gen}}</option>
-                            <option value="3">3</option>
-                            <option value="2">2</option>
-                            <option value="2">2</option>
-                            <option value="1">1</option>
-                            <option value="1">1</option>
-                        </select>
-                    </div>
-                    <div class="statsGlam">
-                        <label for="glam">GLAM:</label>
-                        <select name="glam" id="glam">
-                            <option value="{{$glam}}">Default: {{$glam}}</option>
-                            <option value="3">3</option>
-                            <option value="2">2</option>
-                            <option value="2">2</option>
-                            <option value="1">1</option>
-                            <option value="1">1</option>
-                        </select>
-                    </div>
-                    <div class="statsBiz">
-                        <label for="biz">BIZ:</label>
-                        <select name="biz" id="biz">
-                            <option value="{{$biz}}">Default: {{$biz}}</option>
-                            <option value="3">3</option>
-                            <option value="2">2</option>
-                            <option value="2">2</option>
-                            <option value="1">1</option>
-                            <option value="1">1</option>
-                        </select>
-                    </div>
-                </div>
-                {{--Has code to disable a chosen option in the other dropdown: these are not allowed to be the same--}}
-                <div class="resDis" id="resDisContainer">
-                    <div class="resonant">
-                        <label for="resonant">Resonant Card:
-                            <p>{{$resonant}}</p>
-                        </label>
-                        <select name="resonant" id="resonant">
-                            <option value="The Fool">0 - The Fool</option>
-                            <option value="The High Priestess">2 - The High Priestess</option>
-                            <option value="The Empress">3 - The Empress</option>
-                            <option value="The Emperor">4 - The Emperor</option>
-                            <option value="The Hierophant">5 - The Hierophant</option>
-                            <option value="The Lovers">6 - The Lovers</option>
-                            <option value="The Chariot">7 - The Chariot</option>
-                            <option value="Justice">8 - Justice</option>
-                            <option value="The Hermit">9 - The Hermit</option>
-                            <option value="The Wheel of Fortune">10 - The Wheel of Fortune</option>
-                            <option value="Death">13 - Death</option>
-                            <option value="Temperance">14 - Temperance</option>
-                        </select>
-                    </div>
-                    <div class="dissonant">
-                        <label for="dissonant">Dissonant Card:
-                            <p>{{$dissonant}}</p>
-                        </label>
-                        <select name="dissonant" id="dissonant">
-                            <option value="The Fool">0 - The Fool</option>
-                            <option value="The High Priestess">2 - The High Priestess</option>
-                            <option value="The Empress">3 - The Empress</option>
-                            <option value="The Emperor">4 - The Emperor</option>
-                            <option value="The Hierophant">5 - The Hierophant</option>
-                            <option value="The Lovers">6 - The Lovers</option>
-                            <option value="The Chariot">7 - The Chariot</option>
-                            <option value="Justice">8 - Justice</option>
-                            <option value="The Hermit">9 - The Hermit</option>
-                            <option value="The Wheel of Fortune">10 - The Wheel of Fortune</option>
-                            <option value="Death">13 - Death</option>
-                            <option value="Temperance">14 - Temperance</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="starterMoves">
-                    @foreach($startMoves as $move)
-                        <div class="startMoveContainer">
-                            <h5 class="moveName">{{$move[1]}}</h5>
-                            <p class="moveDescription">{{$move[3]}}</p>
-                        </div>
+        <div class="identifiers">
+            <div class="availability">
+                <p>{{$character["availability"]}}</p>
+            </div>
+            <div class="characterName">
+                <h3>Character Name: {{$character["characterName"]}}</h3>
+            </div>
+            <div class="eidolonName">
+                <h3>Eidolon: {{$character["eidolonName"]}}</h3>
+            </div>
+        </div>
+        <div class="titleLevelRange">
+            <div class="playbookTitle">
+                <h4>Playbook: {{$character["playbook"]}}</h4>
+            </div>
+            <div class="level">
+                <h4>Level: {{$character["level"]}}</h4>
+            </div>
+            <div class="range">
+                <h4>Range: {{$playbook["range"]}}</h4>
+            </div>
+        </div>
+        <div class="powerPhrase">
+            @if($character["playbook"] != "Wildcard")
+                @php
+                    $playbook["phrase"] = preg_split("/_[123]_/", $playbook["phrase"]);
+                    $i = 0;
+                @endphp
+                @foreach($character["blanks"] as $blank)
+                    <span class="phraseSection">{{$playbook["phrase"][$i]}}</span>
+                    <span class="phraseSection phraseInput">{{$blank}}</span>
+                    @php($i++)
+                @endforeach
+                <span class="phraseSection">{{array_last($playbook["phrase"])}}</span>
+            @else
+                <span class="phraseSection">{{$playbook["phrase"][$i]}}</span>
+            @endif
+        </div>
+        <div class="creationQuestions">
+            <div class="creationQuestion">
+                <h4>{{$playbook["atCreation"]}}</h4>
+                <p>{{$character["creationQuestion"]}}</p>
+            </div>
+            <div class="classFeats">
+                @if($character["classFeats"][0] != "")
+                    @php($playbook["classFeats"] = explode("--", $playbook["classFeats"]))
+                    @php($j = 0)
+                    @foreach($character["classFeats"] as $feat)
+                        <h4 class="classFeatTitle">{{$playbook["classFeats"][$j]}}</h4>
+                        <p class="classFeatResponse">{{$feat}}</p>
+                        @php($j++)
                     @endforeach
+                @endif
+            </div>
+        </div>
+        <div class="resDis">
+            <div class="resonant">
+                <h4>{{$character["resonantCard"]}}</h4>
+                <p>{{$playbook["resonant"]}}</p>
+            </div>
+            <div class="dissonant">
+                <h4>{{$character["dissonantCard"]}}</h4>
+                <p>{{$playbook["dissonant"]}}</p>
+            </div>
+        </div>
+        <div class="stats">
+            <span>POW: {{$character["pow"]}}</span>
+            <span>ELE: {{$character["ele"]}}</span>
+            <span>GEN: {{$character["gen"]}}</span>
+            <span>GLAM: {{$character["glam"]}}</span>
+            <span>BIZ: {{$character["biz"]}}</span>
+        </div>
+        <div class="startMoves">
+            @foreach($playbook["startMoves"] as $move)
+                <div id="move{{$move[0]}}">
+                    <h4>{{$move[1]}}</h4>
+                    <p>{{$move[2]}}</p>
+                    <p>{{$move[3]}}</p>
                 </div>
-                <div class="advancedMoves">
-                    @foreach($advMoves as $move)
-                        <div class="advMoveContainer">
-                            <input type="radio" id="{{$move[0]}}" name="chosenAdvanced" value="{{$move[1]}}">
-                            <label for="{{$move[0]}}">
-                                <div class="advMoveLabel">
-                                    <h5 class="moveName">{{$move[1]}}</h5>
-                                    <p class="movePrerequisite">{{$move[2]}}</p>
-                                    <p class="moveDescription">{{$move[3]}}</p>
-                                </div>
-                            </label>
-                        </div>
+            @endforeach
+        </div>
+        <div class="advancedMoves">
+            <div class="chosenAdvanced" id="chosenAdvanced">
+                @foreach($character["chosenAdvanced"] as $chosen)
+                    @foreach($playbook["advMoves"] as $move)
+                        @if($chosen === $move[1])
+                            <div id="move{{$move[0]}}">
+                                <h4>{{$move[1]}}</h4>
+                                <p>{{$move[2]}}</p>
+                                <p>{{$move[3]}}</p>
+                            </div>
+                        @endif
                     @endforeach
-                </div>
-                <div class="characterBio">
-                    <label for="characterBio">Character Bio:</label>
-                    <textarea id="characterBio" name="characterBio" form="creatorForm" placeholder="Write anything you want about your character!">World's most kickass awesomest Eidolon user ever!!!</textarea>
-                </div>
-                <div class="submitContainer">
-                    <button class="playbookSelect navButton" type="submit" form="creatorForm" formmethod="post" formaction="/characters/new" >Save Character.</button>
-                </div>
-            </form>
-            <aside class="playbookInfo">
-                <div class="introAside">
-                    {{$intro}}
-                </div>
-                <div class="aboutAside">
-                    {{$about}}
-                </div>
-                <div class="examplesAside">
-                    {{$examples}}
-                </div>
-            </aside>
-        </section>
+                @endforeach
+            </div>
+        </div>
+        <div class="masterMoves">
+            <div class="chosenMaster" id="chosenMaster">
+                @foreach($character["chosenMaster"] as $chosen)
+                    @foreach($playbook["masterMoves"] as $move)
+                        @if($chosen === $move[1])
+                            <div id="move{{$move[0]}}">
+                                <h4>{{$move[1]}}</h4>
+                                <p>{{$move[2]}}</p>
+                                <p>{{$move[3]}}</p>
+                            </div>
+                        @endif
+                    @endforeach
+                @endforeach
+            </div>
+        </div>
+        <div class="characterBio">
+            <p>{{$character["characterBio"]}}</p>
+        </div>
     </article>
 
     @push('scripts')
-        @vite('resources/js/charFormFormatting.js')
+        @vite('resources/js/charEditFormatting.js')
     @endpush
 </x-header>
