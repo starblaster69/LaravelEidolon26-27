@@ -189,12 +189,17 @@ class CharacterController extends Controller
     /**
      * Update the specified character in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
         $blanks = [];
         $blankString = "";
         $feats = [];
         $featString = "";
+
+        $advMoves = [];
+        $advMovesString = "";
+        $masterMoves = [];
+        $masterMovesString = "";
 
         /**
          * Reformats the powerphrase blanks into a single string for simpler storage. OR nulling it if there are none.
@@ -245,12 +250,43 @@ class CharacterController extends Controller
             $featString = substr($featString, 2);
         }
 
-        $character = Character::find($id);
+
+        /**
+         * Reformats the chosen advanced moves into a single string for simpler storage.
+         */
+        $i = 0;
+        while ($i <= 15) {
+            if ($request["advMove$i"]){
+                array_push($advMoves, $request["advMove$i"]);
+            }
+            $i++;
+        }
+        foreach ($advMoves as $move) {
+            $advMovesString = $advMovesString . "--" . $move;
+        }
+        $advMovesString = substr($advMovesString, 2);
+
+        /**
+         * Reformats the chosen advanced moves into a single string for simpler storage.
+         */
+        $i = 0;
+        while ($i <= 15) {
+            if ($request["masterMove$i"]){
+                array_push($masterMoves, $request["masterMove$i"]);
+            }
+            $i++;
+        }
+        foreach ($masterMoves as $move) {
+            $masterMovesString = $masterMovesString . "--" . $move;
+        }
+        $masterMovesString = substr($masterMovesString, 2);
+
+        $character = Character::find($request["characterId"]);
 
         try {
             $character->updateOrFail([
                 'availability' => $request["availability"],
-                'playbook' => $request["playbook"],
+//                'playbook' => $request["playbook"],
                 'characterName' => $request["characterName"],
                 'eidolonName' => $request["eidolonName"],
                 'blanks' => $blankString,
@@ -264,7 +300,8 @@ class CharacterController extends Controller
                 'biz' => $request["biz"],
                 'resonantCard' => $request["resonant"],
                 'dissonantCard' => $request["dissonant"],
-                'chosenAdvanced' => $request["chosenAdvanced"],
+                'chosenAdvanced' => $advMovesString,
+                'chosenMaster' => $masterMovesString,
                 'characterBio' => $request["characterBio"]
             ]);
         } catch (\Throwable $e) {
@@ -285,6 +322,5 @@ class CharacterController extends Controller
         } catch (\Throwable $e) {
             dd($e->getMessage());
         }
-        return redirect('/playbooks');
     }
 }

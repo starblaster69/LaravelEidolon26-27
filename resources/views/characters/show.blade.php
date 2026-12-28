@@ -5,7 +5,7 @@
     <article>
         <div class="identifiers">
             <div class="availability">
-                <p>{{$character["availability"]}}</p>
+                <p>Availability: {{$character["availability"]}}</p>
             </div>
             <div class="characterName">
                 <h3>Character Name: {{$character["characterName"]}}</h3>
