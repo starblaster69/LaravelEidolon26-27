@@ -68,6 +68,27 @@ class CharacterController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'user_id' => [],
+            'availability' => ['required'],
+            'playbook' => ['required'],
+            'characterName' => ['required'],
+            'eidolonName' => ['required'],
+            'blanks' => [],
+            'creationQuestion' => ['required'],
+            'classFeats' => [],
+            'level' => ['required'],
+            'pow' => ['required'],
+            'ele' => ['required'],
+            'gen' => ['required'],
+            'glam' => ['required'],
+            'biz' => ['required'],
+            'resonantCard' => ['required'],
+            'dissonantCard' => ['required'],
+            'chosenAdvanced' => ['required'],
+            'characterBio' => []
+        ]);
+
         $blanks = [];
         $blankString = "";
         $feats = [];
@@ -153,7 +174,7 @@ class CharacterController extends Controller
      * Gets the requested character for both Show and Edit functions.
      */
     protected function getCharacter(string $id) {
-        $character = Character::find($id);
+        $character = Character::findOrFail($id);
 
         $character["blanks"] = explode("--", $character["blanks"]);
         $character["classFeats"] = explode("--", $character["classFeats"]);
@@ -189,7 +210,7 @@ class CharacterController extends Controller
     /**
      * Update the specified character in storage.
      */
-    public function update(Request $request)
+    public function update(Request $request, string $id)
     {
         $blanks = [];
         $blankString = "";
@@ -281,12 +302,11 @@ class CharacterController extends Controller
         }
         $masterMovesString = substr($masterMovesString, 2);
 
-        $character = Character::find($request["characterId"]);
+        $character = Character::findOrFail($id);
 
         try {
             $character->updateOrFail([
                 'availability' => $request["availability"],
-//                'playbook' => $request["playbook"],
                 'characterName' => $request["characterName"],
                 'eidolonName' => $request["eidolonName"],
                 'blanks' => $blankString,
@@ -307,7 +327,7 @@ class CharacterController extends Controller
         } catch (\Throwable $e) {
             dd($e->getMessage());
         }
-        return redirect('/playbooks');
+        return redirect("/characters/${id}");
     }
 
     /**

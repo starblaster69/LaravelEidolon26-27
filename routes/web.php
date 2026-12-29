@@ -20,6 +20,9 @@ Route::get('/moves/{playbook}/{id}', [MoveController::class, 'show']);
 
 // show shortlist (own characters)
 Route::get('/characters/own/{id}', [CharacterController::class, 'shortList']);
+// show shortlist (search and filter)
+Route::get('/characters/search', [CharacterController::class, 'search']);
+// show specific character (someone else's)
 
 // create character form
 Route::get('/characters/new', function () {
@@ -27,19 +30,17 @@ Route::get('/characters/new', function () {
 Route::get('/characters/new/{playbook}', [CharacterController::class, 'create']);
 // store new character
 Route::post('/characters/new', [CharacterController::class, 'store']);
-
 // show specific character (your own)
 Route::get('/characters/{id}', [CharacterController::class, 'show']);
-
 // edit character form. link from show (own) page and pass its info call-less?
 Route::get('/characters/{id}/edit', [CharacterController::class, 'edit']);
 // update edited character
-Route::post('/characters/update', [CharacterController::class, 'update']);
+Route::patch('/characters/{id}', [CharacterController::class, 'update']);
 // delete character
 Route::delete('/characters/{id}', [CharacterController::class, 'destroy']);
-// show shortlist (search and filter)
-Route::get('/characters/search', [CharacterController::class, 'search']);
-// show specific character (someone else's)
+
+
+
 
 
 

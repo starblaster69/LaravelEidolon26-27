@@ -4,6 +4,7 @@
     <article>
         <form id="updaterForm">
             @csrf
+            @method('PATCH')
             <div class="identifiers">
                 <div class="availability">
                     <label for="availability">Availability:</label>
@@ -26,9 +27,6 @@
                                 @break
                         @endswitch
                     </select>
-                </div>
-                <div class="characterId">
-                    <input type="hidden" id="characterId" name="characterId" value="{{$character["id"]}}">
                 </div>
                 <div class="characterName">
                     <Label for="characterName">Character Name:</Label>
@@ -202,20 +200,18 @@
                 <div class="chosenAdvanced" id="chosenAdvanced">
                     @php($k = 0)
                     @foreach($playbook["advMoves"] as $move)
-                        @foreach($character["chosenAdvanced"] as $chosen)
-                            @if($chosen === $move[1])
-                                <input type="checkbox" id="advMove{{$move[0]}}" name="advMove{{$k}}" value="{{$move[1]}}" checked>
-                            @else
-                                <input type="checkbox" id="advMove{{$move[0]}}" name="advMove{{$k}}" value="{{$move[1]}}" >
-                            @endif
-                                <label for="{{$move[1]}}">
-                                    <div>
-                                        <h4>{{$move[1]}}</h4>
-                                        <p>{{$move[2]}}</p>
-                                        <p>{{$move[3]}}</p>
-                                    </div>
-                                </label>
-                        @endforeach
+                        @if(in_array($move[1], $character["chosenAdvanced"]))
+                            <input type="checkbox" id="advMove{{$move[0]}}" name="advMove{{$k}}" value="{{$move[1]}}" checked>
+                        @else
+                            <input type="checkbox" id="advMove{{$move[0]}}" name="advMove{{$k}}" value="{{$move[1]}}" >
+                        @endif
+                            <label for="{{$move[1]}}">
+                                <div>
+                                    <h4>{{$move[1]}}</h4>
+                                    <p>{{$move[2]}}</p>
+                                    <p>{{$move[3]}}</p>
+                                </div>
+                            </label>
                         @php($k++)
                     @endforeach
                 </div>
@@ -224,20 +220,18 @@
                 <div class="chosenMaster" id="chosenMaster">
                     @php($l = 0)
                     @foreach($playbook["masterMoves"] as $move)
-                        @foreach($character["chosenMaster"] as $chosen)
-                            @if($chosen === $move[1])
-                                <input type="checkbox" id="masterMove{{$move[0]}}" name="masterMove{{$l}}" value="{{$move[1]}}" checked>
-                            @else
-                                <input type="checkbox" id="masterMove{{$move[0]}}" name="masterMove{{$l}}" value="{{$move[1]}}" >
-                            @endif
-                            <label for="{{$move[1]}}">
-                                <div>
-                                    <h4>{{$move[1]}}</h4>
-                                    <p>{{$move[2]}}</p>
-                                    <p>{{$move[3]}}</p>
-                                </div>
-                            </label>
-                        @endforeach
+                        @if(in_array($move[1], $character["chosenMaster"]))
+                            <input type="checkbox" id="masterMove{{$move[0]}}" name="masterMove{{$l}}" value="{{$move[1]}}" checked>
+                        @else
+                            <input type="checkbox" id="masterMove{{$move[0]}}" name="masterMove{{$l}}" value="{{$move[1]}}" >
+                        @endif
+                        <label for="{{$move[1]}}">
+                            <div>
+                                <h4>{{$move[1]}}</h4>
+                                <p>{{$move[2]}}</p>
+                                <p>{{$move[3]}}</p>
+                            </div>
+                        </label>
                         @php($l++)
                     @endforeach
                 </div>
@@ -247,10 +241,13 @@
                 <textarea id="characterBio" name="characterBio" form="updaterForm" placeholder="Write anything you want about your character!">{{$character["characterBio"]}}</textarea>
             </div>
             <div class="submitContainer">
-                <button class="playbookSelect navButton" type="submit" form="updaterForm" formmethod="post" formaction="/characters/update" >Update Character.</button>
+                <button class="playbookSelect navButton" type="submit" form="updaterForm" formmethod="post" formaction="/characters/{{$character["id"]}}" >Update Character.</button>
             </div>
+            @if($errors->isNotEmpty())
+                <p>There was an error.</p>
+            @endif
         </form>
-        <div class="submitContainer">
+        <div class="deleteContainer">
             <button type="submit" id="deleteItem" name="deleteButton" class="playbookSelect navButton btn-danger">Delete Character.</button>
         </div>
     </article>
