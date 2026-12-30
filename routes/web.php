@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Auth\RegistrationController;
+use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MoveController;
 use App\Http\Controllers\PlaybookController;
@@ -28,20 +30,19 @@ Route::get('/characters/search', [CharacterController::class, 'search']);
 Route::get('/characters/new', function () {
     return view('characters.pickNew');});
 Route::get('/characters/new/{playbook}', [CharacterController::class, 'create']);
-// store new character
 Route::post('/characters/new', [CharacterController::class, 'store']);
 // show specific character (your own)
 Route::get('/characters/{id}', [CharacterController::class, 'show']);
-// edit character form. link from show (own) page and pass its info call-less?
 Route::get('/characters/{id}/edit', [CharacterController::class, 'edit']);
-// update edited character
 Route::patch('/characters/{id}', [CharacterController::class, 'update']);
-// delete character
 Route::delete('/characters/{id}', [CharacterController::class, 'destroy']);
 
 
 
+Route::get('/register', [RegistrationController::class, 'create']);
+Route::post('/register', [RegistrationController::class, 'store']);
 
+Route::post('/logout', [SessionsController::class, 'destroy']);
 
 
 

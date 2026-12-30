@@ -81,7 +81,7 @@ async function postDeleter(){
     try {
         const response = await fetch(`/characters/${charId}`, {
             method: 'DELETE',
-            headers: {'X-CSRF-TOKEN': document.getElementsByName('_token').value
+            headers: {'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
             }
         });
         if (!response.ok) {

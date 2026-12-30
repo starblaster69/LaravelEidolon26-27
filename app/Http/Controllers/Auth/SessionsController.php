@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-class AuthenticatedSessionController extends Controller
+class SessionsController extends Controller
 {
     /**
      * Display the login view.
@@ -34,13 +34,14 @@ class AuthenticatedSessionController extends Controller
     /**
      * Destroy an authenticated session.
      */
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(): RedirectResponse
     {
-        Auth::guard('web')->logout();
-
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
+        Auth::logout();
+//        Auth::guard('web')->logout();
+//
+//        $request->session()->invalidate();
+//
+//        $request->session()->regenerateToken();
 
         return redirect('/');
     }
