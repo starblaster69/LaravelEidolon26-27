@@ -28,6 +28,10 @@
                         @endswitch
                     </select>
                 </div>
+                <div class="characterId">
+                    <input type="hidden" id="id" name="id" value="{{$character["id"]}}">
+                    <input type="hidden" id="user_id" name="user_id" value="{{$character["user_id"]}}">
+                </div>
                 <div class="characterName">
                     <Label for="characterName">Character Name:</Label>
                     <input type="text" id="characterName" name="characterName" value="{{$character["characterName"]}}">

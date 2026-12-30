@@ -69,24 +69,24 @@ class CharacterController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => [],
-            'availability' => ['required'],
-            'playbook' => ['required'],
-            'characterName' => ['required'],
-            'eidolonName' => ['required'],
-            'blanks' => [],
-            'creationQuestion' => ['required'],
-            'classFeats' => [],
-            'level' => ['required'],
-            'pow' => ['required'],
-            'ele' => ['required'],
-            'gen' => ['required'],
-            'glam' => ['required'],
-            'biz' => ['required'],
-            'resonantCard' => ['required'],
-            'dissonantCard' => ['required'],
-            'chosenAdvanced' => ['required'],
-            'characterBio' => []
+//            'user_id' => ['required', 'exists:users,id'],
+            'availability' => ['required', 'string', 'alpha'],
+            'playbook' => ['required', 'exists:playbooks,name', 'string', 'alpha'],
+            'characterName' => ['required', 'string', 'min:3'],
+            'eidolonName' => ['required', 'string', 'min:3'],
+            'blanks' => ['nullable', 'filled', 'string'],
+            'creationQuestion' => ['required', 'string'],
+            'classFeats' => ['nullable', 'filled', 'string'],
+            'level' => ['required', 'min:1', 'max_digits:2', 'numeric', 'integer'],
+            'pow' => ['required','numeric', 'between:1,3', 'integer'],
+            'ele' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'gen' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'glam' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'biz' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'resonantCard' => ['required', 'string', 'alpha'],
+            'dissonantCard' => ['required', 'string', 'alpha'],
+            'chosenAdvanced' => ['required', 'exists:moves,name', 'string', 'min:3'],
+            'characterBio' => ['nullable', 'string']
         ]);
 
         $blanks = [];
@@ -144,7 +144,7 @@ class CharacterController extends Controller
         }
 
         try {
-            $results = Character::create([
+            Character::create([
                 'user_id' => 777,
                 'availability' => $request["availability"],
                 'playbook' => $request["playbook"],
@@ -212,6 +212,29 @@ class CharacterController extends Controller
      */
     public function update(Request $request, string $id)
     {
+
+        $request->validate([
+            'user_id' => ['required', 'exists:users,id'],
+            'id' => ['required', 'exists:characters,id'],
+            'availability' => ['required', 'string', 'alpha'],
+            'playbook' => ['required', 'exists:playbooks,name', 'string', 'alpha'],
+            'characterName' => ['required', 'string', 'min:3'],
+            'eidolonName' => ['required', 'string', 'min:3'],
+            'blanks' => ['nullable', 'filled', 'string'],
+            'creationQuestion' => ['required', 'string'],
+            'classFeats' => ['nullable', 'filled', 'string'],
+            'level' => ['required', 'min:1', 'max_digits:2', 'numeric', 'integer'],
+            'pow' => ['required','numeric', 'between:1,3', 'integer'],
+            'ele' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'gen' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'glam' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'biz' => ['required', 'numeric', 'between:1,3', 'integer'],
+            'resonantCard' => ['required', 'string', 'alpha'],
+            'dissonantCard' => ['required', 'string', 'alpha'],
+            'chosenAdvanced' => ['required', 'exists:moves,name', 'string', 'min:3'],
+            'characterBio' => ['nullable', 'string']
+        ]);
+
         $blanks = [];
         $blankString = "";
         $feats = [];
@@ -327,7 +350,7 @@ class CharacterController extends Controller
         } catch (\Throwable $e) {
             dd($e->getMessage());
         }
-        return redirect("/characters/${id}");
+        return redirect("/characters/{$id}");
     }
 
     /**
