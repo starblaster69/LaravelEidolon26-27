@@ -76,7 +76,7 @@ function statsExcluder(e) {
 }
 
 async function postDeleter(){
-    const charId = document.getElementById("characterId").value;
+    const charId = document.getElementById("id").value;
     console.log(charId);
     try {
         const response = await fetch(`/characters/${charId}`, {

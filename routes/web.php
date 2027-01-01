@@ -20,8 +20,6 @@ Route::get('/moves/{playbook}', [MoveController::class, 'shortList']);
 Route::get('/moves/{playbook}/{id}', [MoveController::class, 'show']);
 
 
-// show shortlist (own characters)
-Route::get('/characters/own/{id}', [CharacterController::class, 'shortList']);
 // show shortlist (search and filter)
 Route::get('/characters/search', [CharacterController::class, 'search']);
 // show specific character (someone else's)
@@ -31,6 +29,8 @@ Route::middleware('auth')->group(function() {
     Route::get('/characters/new', function () {
         return view('characters.pickNew');});
     Route::get('/characters/new/{playbook}', [CharacterController::class, 'create']);
+    // show shortlist (own characters)
+    Route::get('/characters/own', [CharacterController::class, 'shortList']);
     Route::post('/characters/new', [CharacterController::class, 'store']);
     // show specific character (your own)
     Route::get('/characters/{id}', [CharacterController::class, 'show']);

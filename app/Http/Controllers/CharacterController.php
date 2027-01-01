@@ -6,6 +6,7 @@ use App\Models\Move;
 use App\Models\Playbook;
 use App\Models\Character;
 use App\Http\Controllers\PlaybookController;
+use App\Models\User;
 use App\Services\PlaybookDataRetrievalService;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
@@ -16,30 +17,27 @@ class CharacterController extends Controller
     /**
      * Display a --FILTERED-- listing of the user's --OWN-- characters.
      */
-    public function shortList(string $id)
+    public function shortList()
     {
-//        $characters = Character:query()->where([
-//            'user_id' => Auth::id()
-//        ])->get();
-//
-//        $characters = Auth::user()->Characters;
+        $results = Auth::user()->characters;
 
         $characters = [];
-        foreach (Character::where('user_id', $id)->get() as $character) {
+        foreach ($results as $character) {
             $phraseRaw = Playbook::where('name', $character["playbook"])->value('phrase');
             $array = [
-                $character["id"],
-                $character["playbook"],
-                $character["characterName"],
-                $character["eidolonName"],
-                $character["blanks"],
-                $phraseRaw,
-                $character["level"],
-                $character["resonantCard"],
-                $character["dissonantCard"]
+                'id' => $character["id"],
+                'playbook' => $character["playbook"],
+                'characterName' => $character["characterName"],
+                'eidolonName' => $character["eidolonName"],
+                'blanks' => $character["blanks"],
+                'phrase' => $phraseRaw,
+                'level' => $character["level"],
+                'resonantCard' => $character["resonantCard"],
+                'dissonantCard' => $character["dissonantCard"]
             ];
             $characters[] = $array;
         }
+
         return view('characters.shortlist', ['characters' => $characters]);
     }
 
@@ -80,19 +78,19 @@ class CharacterController extends Controller
             'playbook' => ['required', 'exists:playbooks,name', 'string', 'alpha'],
             'characterName' => ['required', 'string', 'min:3'],
             'eidolonName' => ['required', 'string', 'min:3'],
-            'blanks' => ['nullable', 'filled', 'string'],
+//            'blanks' => ['nullable', 'filled', 'string'],
             'creationQuestion' => ['required', 'string'],
-            'classFeats' => ['nullable', 'filled', 'string'],
+//            'classFeats' => ['nullable', 'filled', 'string'],
             'level' => ['required', 'min:1', 'max_digits:2', 'numeric', 'integer'],
             'pow' => ['required','numeric', 'between:1,3', 'integer'],
             'ele' => ['required', 'numeric', 'between:1,3', 'integer'],
             'gen' => ['required', 'numeric', 'between:1,3', 'integer'],
             'glam' => ['required', 'numeric', 'between:1,3', 'integer'],
             'biz' => ['required', 'numeric', 'between:1,3', 'integer'],
-            'resonantCard' => ['required', 'string', 'alpha'],
-            'dissonantCard' => ['required', 'string', 'alpha'],
+            'resonant' => ['required', 'string'],
+            'dissonant' => ['required', 'string'],
             'chosenAdvanced' => ['required', 'exists:moves,name', 'string', 'min:3'],
-            'characterBio' => ['nullable', 'string']
+            'characterBio' => ['nullable']
         ]);
 
         $blanks = [];
@@ -152,7 +150,6 @@ class CharacterController extends Controller
         try {
             Character::create([
                 'user_id' => Auth::id(),
-//                Auth::user()
                 'availability' => $request["availability"],
                 'playbook' => $request["playbook"],
                 'characterName' => $request["characterName"],
@@ -181,9 +178,7 @@ class CharacterController extends Controller
      * Gets the requested character for both Show and Edit functions.
      */
     protected function getCharacter(string $id) {
-        $character = Character::findOrFail($id)->where([
-            'user_id' => Auth::id(),
-        ]);
+        $character = Character::findOrFail($id);
 
         $character["blanks"] = explode("--", $character["blanks"]);
         $character["classFeats"] = explode("--", $character["classFeats"]);
@@ -225,22 +220,20 @@ class CharacterController extends Controller
         $request->validate([
             'id' => ['required', 'exists:characters,id'],
             'availability' => ['required', 'string', 'alpha'],
-            'playbook' => ['required', 'exists:playbooks,name', 'string', 'alpha'],
             'characterName' => ['required', 'string', 'min:3'],
             'eidolonName' => ['required', 'string', 'min:3'],
-            'blanks' => ['nullable', 'filled', 'string'],
+//            'blanks' => ['nullable', 'filled', 'string'],
             'creationQuestion' => ['required', 'string'],
-            'classFeats' => ['nullable', 'filled', 'string'],
+//            'classFeats' => ['nullable', 'filled', 'string'],
             'level' => ['required', 'min:1', 'max_digits:2', 'numeric', 'integer'],
             'pow' => ['required','numeric', 'between:1,3', 'integer'],
             'ele' => ['required', 'numeric', 'between:1,3', 'integer'],
             'gen' => ['required', 'numeric', 'between:1,3', 'integer'],
             'glam' => ['required', 'numeric', 'between:1,3', 'integer'],
             'biz' => ['required', 'numeric', 'between:1,3', 'integer'],
-            'resonantCard' => ['required', 'string', 'alpha'],
-            'dissonantCard' => ['required', 'string', 'alpha'],
-            'chosenAdvanced' => ['required', 'exists:moves,name', 'string', 'min:3'],
-            'characterBio' => ['nullable', 'string']
+            'resonant' => ['required', 'string'],
+            'dissonant' => ['required', 'string'],
+            'characterBio' => ['nullable']
         ]);
 
         $blanks = [];
@@ -319,7 +312,7 @@ class CharacterController extends Controller
         $advMovesString = substr($advMovesString, 2);
 
         /**
-         * Reformats the chosen advanced moves into a single string for simpler storage.
+         * Reformats the chosen master moves into a single string for simpler storage.
          */
         $i = 0;
         while ($i <= 15) {
@@ -333,10 +326,12 @@ class CharacterController extends Controller
         }
         $masterMovesString = substr($masterMovesString, 2);
 
-        $character = Character::findOrFail($id);
+        $character = Character::findOrFail($id)->where([
+            'user_id' => Auth::id(),
+        ]);
 
         try {
-            $character->updateOrFail([
+            $character->update([
                 'availability' => $request["availability"],
                 'characterName' => $request["characterName"],
                 'eidolonName' => $request["eidolonName"],
@@ -366,7 +361,7 @@ class CharacterController extends Controller
      */
     public function destroy(string $id)
     {
-        $character = Character::find($id);
+        $character = Character::findOrFail($id);
 
         try {
             $character->deleteOrFail();

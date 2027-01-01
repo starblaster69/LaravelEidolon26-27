@@ -27,18 +27,22 @@
                         <option value="hidden">Hidden</option>
                         <option value="private">Private</option>
                     </select>
+                    <x-input-error :messages="$errors->get('availability')" class="mt-2 text-red-600" />
                 </div>
                 <div class="playbookTitle">
                     <h3>{{$name}}</h3>
                     <input type="hidden" id="playbook" name="playbook" value="{{$name}}">
+                    <x-input-error :messages="$errors->get('playbook')" class="mt-2 text-red-600" />
                 </div>
                 <div class="characterName">
                     <Label for="characterName">Character Name:</Label>
                     <input type="text" id="characterName" name="characterName">
+                    <x-input-error :messages="$errors->get('characterName')" class="mt-2 text-red-600" />
                 </div>
                 <div class="eidolonName">
                     <Label for="eidolonName">Eidolon Name:</Label>
                     <input type="text" id="eidolonName" name="eidolonName">
+                    <x-input-error :messages="$errors->get('eidolonName')" class="mt-2 text-red-600" />
                 </div>
 {{--Dynamically filled on load to have proper formatting for each playbook--}}
                 <div class="powerPhrase" id="phraseContainer">
@@ -52,6 +56,7 @@
                     <label for="creationQuestion">At Creation:</label>
                     <p>{{$atCreation}}</p>
                     <input type="text" id="creationQuestion" name="creationQuestion">
+                    <x-input-error :messages="$errors->get('creationQuestion')" class="mt-2 text-red-600" />
                 </div>
 {{--Dynamically filled on load to have proper formatting for each playbook--}}
                 <div class="classFeats" id="featsContainer">
@@ -60,6 +65,7 @@
                 <div class="level">
                     <label for="level">Level:</label>
                     <input type="number" id="level" name="level" min="1" maxlength="2" value="1">
+                    <x-input-error :messages="$errors->get('level')" class="mt-2 text-red-600" />
                 </div>
 {{--has code to mutually exclude non-default options: each may only be selected once--}}
                 <div class="stats" id="statsContainer">
@@ -73,6 +79,7 @@
                             <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
+                        <x-input-error :messages="$errors->get('pow')" class="mt-2 text-red-600" />
                     </div>
                     <div class="statsEle">
                         <label for="ele">ELE:</label>
@@ -84,6 +91,7 @@
                             <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
+                        <x-input-error :messages="$errors->get('ele')" class="mt-2 text-red-600" />
                     </div>
                     <div class="statsGen">
                         <label for="gen">GEN:</label>
@@ -95,6 +103,7 @@
                             <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
+                        <x-input-error :messages="$errors->get('gen')" class="mt-2 text-red-600" />
                     </div>
                     <div class="statsGlam">
                         <label for="glam">GLAM:</label>
@@ -106,6 +115,7 @@
                             <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
+                        <x-input-error :messages="$errors->get('glam')" class="mt-2 text-red-600" />
                     </div>
                     <div class="statsBiz">
                         <label for="biz">BIZ:</label>
@@ -117,6 +127,7 @@
                             <option value="1">1</option>
                             <option value="1">1</option>
                         </select>
+                        <x-input-error :messages="$errors->get('biz')" class="mt-2 text-red-600" />
                     </div>
                 </div>
 {{--Has code to disable a chosen option in the other dropdown: these are not allowed to be the same--}}
@@ -139,6 +150,7 @@
                             <option value="Death">13 - Death</option>
                             <option value="Temperance">14 - Temperance</option>
                         </select>
+                        <x-input-error :messages="$errors->get('resonant')" class="mt-2 text-red-600" />
                     </div>
                     <div class="dissonant">
                         <label for="dissonant">Dissonant Card:
@@ -158,6 +170,7 @@
                             <option value="Death">13 - Death</option>
                             <option value="Temperance">14 - Temperance</option>
                         </select>
+                        <x-input-error :messages="$errors->get('dissonant')" class="mt-2 text-red-600" />
                     </div>
                 </div>
                 <div class="starterMoves">
@@ -181,10 +194,12 @@
                             </label>
                         </div>
                     @endforeach
+                        <x-input-error :messages="$errors->get('chosenAdvanced')" class="mt-2 text-red-600" />
                 </div>
                 <div class="characterBio">
                     <label for="characterBio">Character Bio:</label>
                     <textarea id="characterBio" name="characterBio" form="creatorForm" placeholder="Write anything you want about your character!">World's most kickass awesomest Eidolon user ever!!!</textarea>
+                    <x-input-error :messages="$errors->get('characterBio')" class="mt-2 text-red-600" />
                 </div>
                 <div class="submitContainer">
                     <button class="playbookSelect navButton" type="submit" form="creatorForm" formmethod="post" formaction="/characters/new" >Save Character.</button>

@@ -117,6 +117,8 @@
         <div class="characterBio">
             <p>{{$character["characterBio"]}}</p>
         </div>
+
+        <x-nav-link class="navButton" href="/characters/{{$character['id']}}/edit">Edit this Character.</x-nav-link>
     </article>
 
     @push('scripts')
