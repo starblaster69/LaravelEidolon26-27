@@ -9,6 +9,7 @@ use App\Http\Controllers\PlaybookController;
 use App\Services\PlaybookDataRetrievalService;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Auth;
 
 class CharacterController extends Controller
 {
@@ -17,6 +18,12 @@ class CharacterController extends Controller
      */
     public function shortList(string $id)
     {
+//        $characters = Character:query()->where([
+//            'user_id' => Auth::id()
+//        ])->get();
+//
+//        $characters = Auth::user()->Characters;
+
         $characters = [];
         foreach (Character::where('user_id', $id)->get() as $character) {
             $phraseRaw = Playbook::where('name', $character["playbook"])->value('phrase');
@@ -69,7 +76,6 @@ class CharacterController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-//            'user_id' => ['required', 'exists:users,id'],
             'availability' => ['required', 'string', 'alpha'],
             'playbook' => ['required', 'exists:playbooks,name', 'string', 'alpha'],
             'characterName' => ['required', 'string', 'min:3'],
@@ -145,7 +151,8 @@ class CharacterController extends Controller
 
         try {
             Character::create([
-                'user_id' => 777,
+                'user_id' => Auth::id(),
+//                Auth::user()
                 'availability' => $request["availability"],
                 'playbook' => $request["playbook"],
                 'characterName' => $request["characterName"],
@@ -174,7 +181,9 @@ class CharacterController extends Controller
      * Gets the requested character for both Show and Edit functions.
      */
     protected function getCharacter(string $id) {
-        $character = Character::findOrFail($id);
+        $character = Character::findOrFail($id)->where([
+            'user_id' => Auth::id(),
+        ]);
 
         $character["blanks"] = explode("--", $character["blanks"]);
         $character["classFeats"] = explode("--", $character["classFeats"]);
@@ -214,7 +223,6 @@ class CharacterController extends Controller
     {
 
         $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
             'id' => ['required', 'exists:characters,id'],
             'availability' => ['required', 'string', 'alpha'],
             'playbook' => ['required', 'exists:playbooks,name', 'string', 'alpha'],

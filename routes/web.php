@@ -26,23 +26,28 @@ Route::get('/characters/own/{id}', [CharacterController::class, 'shortList']);
 Route::get('/characters/search', [CharacterController::class, 'search']);
 // show specific character (someone else's)
 
-// create character form
-Route::get('/characters/new', function () {
-    return view('characters.pickNew');});
-Route::get('/characters/new/{playbook}', [CharacterController::class, 'create']);
-Route::post('/characters/new', [CharacterController::class, 'store']);
-// show specific character (your own)
-Route::get('/characters/{id}', [CharacterController::class, 'show']);
-Route::get('/characters/{id}/edit', [CharacterController::class, 'edit']);
-Route::patch('/characters/{id}', [CharacterController::class, 'update']);
-Route::delete('/characters/{id}', [CharacterController::class, 'destroy']);
+Route::middleware('auth')->group(function() {
+    // create character form
+    Route::get('/characters/new', function () {
+        return view('characters.pickNew');});
+    Route::get('/characters/new/{playbook}', [CharacterController::class, 'create']);
+    Route::post('/characters/new', [CharacterController::class, 'store']);
+    // show specific character (your own)
+    Route::get('/characters/{id}', [CharacterController::class, 'show']);
+    Route::get('/characters/{id}/edit', [CharacterController::class, 'edit']);
+    Route::patch('/characters/{id}', [CharacterController::class, 'update']);
+    Route::delete('/characters/{id}', [CharacterController::class, 'destroy']);
+});
 
 
+Route::middleware('guest')->group(function(){
+    Route::get('/register', [RegistrationController::class, 'create']);
+    Route::post('/register', [RegistrationController::class, 'store']);
 
-Route::get('/register', [RegistrationController::class, 'create']);
-Route::post('/register', [RegistrationController::class, 'store']);
-
-Route::post('/logout', [SessionsController::class, 'destroy']);
+    Route::get('/login', [SessionsController::class, 'create']);
+    Route::post('/login', [SessionsController::class, 'store']);
+});
+Route::post('/logout', [SessionsController::class, 'destroy'])->middleware('auth');
 
 
 

@@ -21,12 +21,12 @@
 
     <x-header.move-nav></x-header.move-nav>
 
-    <x-nav-link class="navButton" href="/characters/new">Create a new character.</x-nav-link>
-
     @guest
         <x-nav-link class="navButton" href="/register">Register</x-nav-link>
     @endguest
     @auth
+        <x-nav-link class="navButton" href="/characters/new">Create a new character.</x-nav-link>
+
         <form method="post" action="/logout">
             <button class="navButton logoutButton">Log Out.</button>
         </form>

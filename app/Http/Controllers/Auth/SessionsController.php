@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class SessionsController extends Controller
@@ -22,13 +23,25 @@ class SessionsController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(Request $request)
     {
-        $request->authenticate();
+        $validated = $request->validate([
+           'email' => ['required', 'string', 'email', 'max:255'],
+           'password' => ['required', 'string', Password::default()]
+        ]);
 
-        $request->session()->regenerate();
+        if (Auth::attempt($validated)) {
+            $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+            return redirect('/');
+        };
+
+        return back()->withErrors([
+            'email' => 'Incorrect login credentials.'
+        ]);
+
+
+//        return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**
