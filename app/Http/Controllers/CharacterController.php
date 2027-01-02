@@ -11,6 +11,7 @@ use App\Services\PlaybookDataRetrievalService;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class CharacterController extends Controller
 {
@@ -180,6 +181,11 @@ class CharacterController extends Controller
     protected function getCharacter(string $id) {
         $character = Character::findOrFail($id);
 
+        Gate::authorize('view-content', [
+            'id' => $character['user_id'],
+            'availability' => $character['availability']
+        ]);
+
         $character["blanks"] = explode("--", $character["blanks"]);
         $character["classFeats"] = explode("--", $character["classFeats"]);
 
@@ -326,9 +332,9 @@ class CharacterController extends Controller
         }
         $masterMovesString = substr($masterMovesString, 2);
 
-        $character = Character::findOrFail($id)->where([
-            'user_id' => Auth::id(),
-        ]);
+        $character = Character::findOrFail($id);
+
+        Gate::authorize('view-content', ['id' => $character['user_id'], 'availability' => $character['availability']]);
 
         try {
             $character->update([
@@ -362,6 +368,8 @@ class CharacterController extends Controller
     public function destroy(string $id)
     {
         $character = Character::findOrFail($id);
+
+        Gate::authorize('view-content', ['id' => $character['user_id']]);
 
         try {
             $character->deleteOrFail();

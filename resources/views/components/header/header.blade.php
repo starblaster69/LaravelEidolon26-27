@@ -25,12 +25,18 @@
         <x-nav-link class="navButton" href="/register">Register</x-nav-link>
     @endguest
     @auth
-        <x-nav-link class="navButton" href="/characters/new">Create a new character.</x-nav-link>
+        <x-nav-link class="navButton" href="/characters/own">View Characters</x-nav-link>
+
+        <x-nav-link class="navButton" href="/characters/new">Create a new character</x-nav-link>
 
         <form method="post" action="/logout">
             <button class="navButton logoutButton">Log Out.</button>
         </form>
     @endauth
+
+    @can('admin')
+{{--        some kind of admin-only content. authorization checks are defined in appServiceProvider--}}
+    @endcan
 
 </nav>
 
